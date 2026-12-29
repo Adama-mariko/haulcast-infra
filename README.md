@@ -8,6 +8,8 @@ Browser -> Worker -> /        React files
                   -> /api/*   Container (Gunicorn and Django)
 ```
 
+Live at https://haulcast.dmsmariko.workers.dev.
+
 Part of HaulCast, weather-aware truck routing. Start with [haulcast-web](https://github.com/Adama-mariko/haulcast-web), which presents the project.
 The API is in [haulcast-api](https://github.com/Adama-mariko/haulcast-api).
 
