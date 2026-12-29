@@ -1,5 +1,5 @@
 {
-  "name": "safehaul-infra",
+  "name": "haulcast-infra",
   "private": true,
   "type": "module",
   "scripts": {

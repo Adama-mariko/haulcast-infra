@@ -1,12 +1,14 @@
 {
 	"$schema": "node_modules/wrangler/config-schema.json",
-	"name": "safehaul",
+	"name": "haulcast",
 	"main": "src/index.ts",
 	"compatibility_date": "2026-12-01",
 	"observability": { "enabled": true },
 	// The React build. Only /api reaches the Worker and the container.
 	"assets": {
 		"directory": "../frontend/dist",
+		// The landing page is at / and the app at /app: one HTML file serves both.
+		"not_found_handling": "single-page-application",
 		"run_worker_first": ["/api/*"]
 	},
 	"containers": [
