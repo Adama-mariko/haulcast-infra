@@ -19,3 +19,13 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run check
+
+  deploy:
+    needs: checks
+    if: github.event_name == 'push'
+    # One deploy at a time. A newer push waits, then publishes the latest code.
+    concurrency: deploy
+    uses: ./.github/workflows/deploy.yaml
+    secrets:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
