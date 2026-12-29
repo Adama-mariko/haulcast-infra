@@ -8,6 +8,8 @@ Browser -> Worker -> /        React files
                   -> /api/*   Container (Gunicorn and Django)
 ```
 
+Live at https://haulcast.dmsmariko.workers.dev.
+
 Part of HaulCast, weather-aware truck routing. Start with [haulcast-web](https://github.com/Adama-mariko/haulcast-web), which presents the project.
 The API is in [haulcast-api](https://github.com/Adama-mariko/haulcast-api).
 
@@ -21,7 +23,18 @@ git clone https://github.com/Adama-mariko/haulcast-web.git frontend
 git clone https://github.com/Adama-mariko/haulcast-infra.git cloudflare
 ```
 
-## Deploy
+## Automatic deploy
+
+A merge to `main` in any of the three repositories runs its checks, then
+[deploy.yaml](.github/workflows/deploy.yaml) publishes the latest `main` of all three.
+
+Each repository needs two Actions secrets:
+
+- `CLOUDFLARE_ACCOUNT_ID`
+- `CLOUDFLARE_API_TOKEN`: a token made from the "Edit Cloudflare Workers" template, plus the account permission
+  Containers: Edit
+
+## Deploy by hand
 
 Needs the Workers Paid plan and Docker running.
 
