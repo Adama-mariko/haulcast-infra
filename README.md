@@ -1,4 +1,4 @@
-# SafeHaul deployment
+# HaulCast deployment
 
 One Cloudflare Worker serves the React build and sends `/api/*` to Django, which runs in a
 [container](https://developers.cloudflare.com/containers/).
@@ -8,17 +8,17 @@ Browser -> Worker -> /        React files
                   -> /api/*   Container (Gunicorn and Django)
 ```
 
-Part of SafeHaul, weather-aware truck routing. Start with [safehaul-web](https://github.com/Adama-mariko/safehaul-web), which presents the project.
-The API is in [safehaul-api](https://github.com/Adama-mariko/safehaul-api).
+Part of HaulCast, weather-aware truck routing. Start with [haulcast-web](https://github.com/Adama-mariko/haulcast-web), which presents the project.
+The API is in [haulcast-api](https://github.com/Adama-mariko/haulcast-api).
 
 ## Folders
 
 The configuration expects the three repositories side by side, under these names:
 
 ```bash
-git clone https://github.com/Adama-mariko/safehaul-api.git backend
-git clone https://github.com/Adama-mariko/safehaul-web.git frontend
-git clone https://github.com/Adama-mariko/safehaul-infra.git cloudflare
+git clone https://github.com/Adama-mariko/haulcast-api.git backend
+git clone https://github.com/Adama-mariko/haulcast-web.git frontend
+git clone https://github.com/Adama-mariko/haulcast-infra.git cloudflare
 ```
 
 ## Deploy
@@ -45,5 +45,5 @@ Optional secrets for a paid Open-Meteo plan: `OPEN_METEO_API_KEY`, and
 
 - One container serves everyone, so all visitors share the forecast cache. It sleeps after 10 minutes without requests,
   and its cache is lost. The page wakes it up on load, which takes a few seconds.
-- `wrangler dev` cannot run containers on Windows. There, run Django and Vite as in [safehaul-web](https://github.com/Adama-mariko/safehaul-web#run), and test the image
+- `wrangler dev` cannot run containers on Windows. There, run Django and Vite as in [haulcast-web](https://github.com/Adama-mariko/haulcast-web#run), and test the image
   with `docker build --platform linux/amd64 ../backend`.
