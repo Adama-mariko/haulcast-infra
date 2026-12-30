@@ -1,18 +1,15 @@
 import { DurableObject } from 'cloudflare:workers'
 
 const PORT = 8080
-/** Long enough to keep the forecast cache between two searches of a visit. */
 const SLEEP_AFTER_MS = 10 * 60 * 1000
 const START_TIMEOUT_MS = 60_000
 
 interface Secrets {
   DJANGO_SECRET_KEY: string
-  /** Optional paid Open-Meteo plan. */
   OPEN_METEO_API_KEY?: string
   OPEN_METEO_URL?: string
 }
 
-/** Runs Django in a container: started by the first request, stopped when nobody uses it. */
 export class Backend extends DurableObject<Env & Secrets> {
   private starting?: Promise<void>
 
@@ -59,9 +56,7 @@ export class Backend extends DurableObject<Env & Secrets> {
         const response = await container.getTcpPort(PORT).fetch('http://container/api/health', { signal: AbortSignal.timeout(2000) })
         await response.body?.cancel()
         if (response.ok) return
-      } catch {
-        // Django is not listening yet.
-      }
+      } catch {}
       await scheduler.wait(200)
     }
     throw new Error('Django did not start in time')
@@ -71,10 +66,8 @@ export class Backend extends DurableObject<Env & Secrets> {
 export default {
   async fetch(request, env) {
     const headers = new Headers(request.headers)
-    // Django limits requests per visitor. Overwritten, so a visitor cannot choose this address.
     headers.set('X-Forwarded-For', request.headers.get('CF-Connecting-IP') ?? 'unknown')
     try {
-      // One container, near US drivers, so every visitor shares the same forecast cache.
       const backend = env.BACKEND.getByName('main', { locationHint: 'enam' })
       return await backend.fetch(new Request(request, { headers }))
     } catch (error) {
