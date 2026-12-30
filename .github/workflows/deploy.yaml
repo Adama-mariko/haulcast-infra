@@ -1,7 +1,5 @@
 name: Deploy
 
-# Publishes the main branches of the three repositories together, because one Worker holds the
-# React build and the Django image. Each repository calls this file when its checks pass on main.
 on:
   workflow_call:
     secrets:
@@ -9,7 +7,6 @@ on:
         required: true
       CLOUDFLARE_ACCOUNT_ID:
         required: true
-  # To publish by hand, from the Actions tab.
   workflow_dispatch:
 
 permissions:
@@ -46,7 +43,6 @@ jobs:
         working-directory: frontend
       - run: npm ci
         working-directory: cloudflare
-      # The Django secret is already stored in Cloudflare, and a deploy keeps it.
       - run: npm run deploy
         working-directory: cloudflare
         env:
